@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 轻量收藏夹</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 顶部栏 -->
+  <header class="header">
+    <h1 class="logo">📚 我的收藏夹</h1>
+    <div class="header-right">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索标题、正文、描述...">
+      <span id="bookmarkCount" class="count-badge">0 条</span>
+    </div>
+  </header>
+
+  <div class="main-layout">
+    <!-- 侧边栏：添加 + 标签 -->
+    <aside class="sidebar">
+      <div class="add-box">
+        <h3>➕ 添加链接</h3>
+        <input type="url" id="urlInput" class="url-input" placeholder="粘贴 URL 到这里...">
+        <button id="addBtn" class="btn btn-primary">收藏</button>
+        <p class="hint">或拖拽浏览器「小书签」到书签栏</p>
+        <a href="/api/bookmarklet" class="bookmarklet-link" draggable="true">📌 收藏到本地</a>
+      </div>
+
+      <div class="tag-box">
+        <h3>🏷️ 标签筛选</h3>
+        <div id="tagList" class="tag-list">
+          <span class="tag-item active" data-tag="">全部</span>
+        </div>
+      </div>
+
+      <div class="action-box">
+        <button id="exportBtn" class="btn btn-outline btn-sm">📥 导出 JSON</button>
+        <button id="importBtn" class="btn btn-outline btn-sm" onclick="document.getElementById('importFile').click()">📤 导入 JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+        <button id="clearSearchBtn" class="btn btn-outline btn-sm" style="margin-top:8px;width:100%">✕ 清除搜索</button>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="content">
+      <!-- 加载状态 -->
+      <div id="loading" class="loading">加载中...</div>
+
+      <!-- 空状态 -->
+      <div id="emptyState" class="empty-state" style="display:none">
+        <div class="empty-icon">📭</div>
+        <h2>还没有收藏</h2>
+        <p>在左侧粘贴链接，或把上方小书签拖到浏览器书签栏</p>
+      </div>
+
+      <!-- 书签卡片网格 -->
+      <div id="bookmarkGrid" class="bookmark-grid"></div>
+
+      <!-- 分页 -->
+      <div id="pagination" class="pagination" style="display:none"></div>
+    </main>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div id="detailModal" class="modal" style="display:none">
+    <div class="modal-backdrop" onclick="closeDetail()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeDetail()">✕</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
